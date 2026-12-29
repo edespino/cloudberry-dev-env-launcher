@@ -744,10 +744,19 @@ alias lw='wait_for_ssh \${TF_VAR_region} \${TF_VAR_env_prefix}'
 alias lw1='wait_for_ssh \${TF_VAR_region} \${TF_VAR_env_prefix} 1'
 alias lw2='wait_for_ssh \${TF_VAR_region} \${TF_VAR_env_prefix} 2'
 
-# Default user SSH connections (using cached IPs and timeouts)
-alias lssh='ssh "\${SSH_OPTS[@]}" -i \${SSH_KEY_PATH} \${TF_VAR_default_username}@\$(get_ssh_host 0) -A'
-alias lssh1='ssh "\${SSH_OPTS[@]}" -i \${SSH_KEY_PATH} \${TF_VAR_default_username}@\$(get_ssh_host 1) -A'
-alias lssh2='ssh "\${SSH_OPTS[@]}" -i \${SSH_KEY_PATH} \${TF_VAR_default_username}@\$(get_ssh_host 2) -A'
+# Default user SSH. A failed lookup returns before ssh, so an empty host
+# cannot fall through to a password prompt. unalias covers a shell that
+# already loaded the old aliases: zsh expands an alias before a function.
+unalias lssh lssh1 lssh2 2>/dev/null || true
+_lssh() {
+  local host
+  host=\$(get_ssh_host "\$1") || return 1
+  shift
+  ssh "\${SSH_OPTS[@]}" -i \${SSH_KEY_PATH} \${TF_VAR_default_username}@\${host} -A "\$@"
+}
+lssh() { _lssh 0 "\$@"; }
+lssh1() { _lssh 1 "\$@"; }
+lssh2() { _lssh 2 "\$@"; }
 
 # Port forward for omnigent (local 6767 -> remote 127.0.0.1:6767)
 alias log='echo "omnigent: http://127.0.0.1:6767" && ssh "\${SSH_OPTS[@]}" -L 6767:127.0.0.1:6767 -i \${SSH_KEY_PATH} \${TF_VAR_default_username}@\$(get_ssh_host 0) -A'
