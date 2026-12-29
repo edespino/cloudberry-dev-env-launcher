@@ -126,8 +126,8 @@ Public vendor owners (Canonical, Rocky, Amazon) stay literal.
 The launcher lists only custom images built by `cloudberry-image-factory` in the
 engineering account (`config/os-config-engineering.yaml` for database nodes,
 `config/gpu-config-engineering.yaml` for GPU sidecars): agentic `ubuntu26`
-(x86_64), `ubuntu26-arm64`, `ubuntu26-gpu`, and cloudberry `rocky9` and
-`rocky10`. Their
+(x86_64), `ubuntu26-arm64`, `ubuntu26-gpu`, cloudberry `rocky9` and
+`rocky10`, and archlinux `arch` and `arch-arm64`. Their
 owner and SSO profile come from `.envrc.local` (`LAUNCHER_ENG_ACCOUNT_ID`,
 `LAUNCHER_ENG_SSO_PROFILE`).
 
